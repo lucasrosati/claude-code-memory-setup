@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Since this is a documentation repository, versions track meaningful changes to the
 setup itself: new components, corrections that change the instructions, and new scripts.
 
+## [Unreleased]
+
+### Added
+
+- **`benchmarks/harness/scan_transcripts.py`** — context occupation before and
+  after each past resume-command invocation, read from Claude Code transcripts
+  (stdlib, zero LLM, `--self-test`). Aggregates carry no project names.
+- **`benchmarks/harness/run_payload.py`** — payload layer of the resume command:
+  characters each arm hands to the agent (A0, A0g, A1, A1c, A2), never called
+  tokens (stdlib, zero LLM, `--self-test`).
+
+### Changed
+
+- CI `lint-python` also covers `benchmarks/`.
+
 ## [1.1.0] - 2026-10-21
 
 ### Added
@@ -91,6 +106,7 @@ Initial public guide.
 - Full Portuguese translation (`README.pt-BR.md`).
 - MIT license.
 
+[Unreleased]: https://github.com/lucasrosati/claude-code-memory-setup/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/lucasrosati/claude-code-memory-setup/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/lucasrosati/claude-code-memory-setup/releases/tag/v1.0.0
 [0.1.0]: https://github.com/lucasrosati/claude-code-memory-setup/releases/tag/v0.1.0

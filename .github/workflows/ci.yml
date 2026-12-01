@@ -42,6 +42,11 @@ jobs:
         # E9 = syntax/IO errors, F63 = invalid comparisons,
         # F7 = misplaced statements (break/continue/return), F82 = undefined names
         run: ruff check scripts/ benchmarks/ --select=E9,F63,F7,F82 --no-cache
+      - name: Harness self-tests (synthetic fixtures, no vault needed)
+        run: |
+          set -euo pipefail
+          python benchmarks/harness/scan_transcripts.py --self-test
+          python benchmarks/harness/run_payload.py --self-test
 
   lint-shell:
     name: lint-shell

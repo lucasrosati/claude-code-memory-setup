@@ -21,7 +21,7 @@ setup itself: new components, corrections that change the instructions, and new 
 
 ### Changed
 
-- CI `lint-python` also covers `benchmarks/`.
+- CI `lint-python` also covers `benchmarks/` and runs both harness `--self-test`s.
 
 ## [1.1.0] - 2026-10-21
 

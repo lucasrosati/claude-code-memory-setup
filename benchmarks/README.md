@@ -52,3 +52,7 @@ python3 benchmarks/summarize.py /path/to/normalized-usage.jsonl > /path/to/resul
 The synthetic example yields 140 versus 70 total tokens (2x, 50% reduction) solely to verify arithmetic. It does not invoke Graphify or a model and provides no evidence for this project's savings. The script reports `baseline / memory` and `100 * (1 - memory / baseline)`; undefined ratios are null. It retains cache categories so cost can be calculated separately with dated provider prices.
 
 **Current result:** no historical token-saving ratio is reproducible from the published artifacts. The arithmetic illustration is reproducible; empirical query and session savings require the inputs and captures above. No paid runs have been performed and no replacement performance numbers are claimed.
+
+## Decision records
+
+Decisions about this setup, with author-measured evidence, are recorded in [`adr/`](adr/), starting with [ADR-0001](adr/0001-resume-context.md) on the cost of the resume command and the context baseline.

@@ -18,6 +18,9 @@ setup itself: new components, corrections that change the instructions, and new 
 - **`benchmarks/harness/run_payload.py`** — payload layer of the resume command:
   characters each arm hands to the agent (A0, A0g, A1, A1c, A2), never called
   tokens (stdlib, zero LLM, `--self-test`).
+- **`benchmarks/adr/0001-resume-context.md`** — decision record for the cost of the
+  resume command and the context baseline, with author-measured evidence and the
+  arms not adopted.
 
 ### Changed
 

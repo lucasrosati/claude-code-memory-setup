@@ -1,0 +1,36 @@
+{
+  "files": {
+    "CLAUDE.md": "General vault rules",
+    "demo/_moc.md": "Index of demo",
+    "demo/CLAUDE.md": "## Permanent facts\n- Café data stays in Oslo.",
+    "demo/architecture/decisions.md": "## Obsolete\nLegacy queue\n## Storage\nSQLite\n## Queue\nFIFO\n## Retry\nBackoff",
+    "demo/projeto/decisoes.md": "Wrong layout",
+    "demo/chat-memory.md": "Private chat decoy"
+  },
+  "logs_newest_first": [
+    [
+      "short.md",
+      "---\ntags:\n  - auto-log\n---\n## Stats\nTwo edits\n## Transcript\nIgnore transcript"
+    ],
+    [
+      "latest.md",
+      "## Pending tasks\n- [ ] Verify retry budget\n- [x] Rotate keys\n## State for resume\nResume at retry tests."
+    ],
+    [
+      "older-auto.md",
+      "---\ntags:\n  - auto-log\n---\n## Stats\nOld stats"
+    ],
+    [
+      "previous.md",
+      "## Pending tasks\n- [ ] Rotate keys\n- [ ] Submit by 2020-01-01"
+    ],
+    [
+      "third.md",
+      "Test queue ordering"
+    ],
+    [
+      "fourth.md",
+      "Excluded rich body"
+    ]
+  ]
+}

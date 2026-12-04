@@ -56,3 +56,13 @@ The synthetic example yields 140 versus 70 total tokens (2x, 50% reduction) sole
 ## Decision records
 
 Decisions about this setup, with author-measured evidence, are recorded in [`adr/`](adr/), starting with [ADR-0001](adr/0001-resume-context.md) on the cost of the resume command and the context baseline.
+
+### A0r — default public English `/resume`
+
+Run `python3 benchmarks/harness/run_payload.py --a0r` for characters, UTF-8 bytes and lines.
+Run `python3 -m unittest discover -s benchmarks/harness -p test_resume_en.py` for evidence-selection regressions.
+The synthetic project uses a fixed display path and explicit newest-first log order.
+These checks establish which evidence reaches the reader. At a reference date of
+2026-12-03 the expected pending task is “Verify retry budget”. “Rotate keys” was
+completed and the submission deadline passed. All three appear in the raw logs.
+Judging an assistant's summary and counting provider tokens require separate measurements.

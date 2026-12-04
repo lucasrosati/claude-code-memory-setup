@@ -15,8 +15,8 @@ UTF-8 bytes and lines (never called tokens: token counts need the provider's cou
       plus the project's "## Fatos permanentes" section.
 
 Section and file names follow the author's local Portuguese commands (/retomar, /salvar,
-projeto/decisoes.md, "Estado para retomada"); the English layout of commands/ (arm A0r) is not
-covered yet.
+projeto/decisoes.md, "Estado para retomada"); the English layout of commands/ (arm A0r) is measured
+separately with --a0r on its public fixture.
 
 shortcut: A1/A2 are specified here in Python; the arm files in benchmarks/arms/resume/ must
 reproduce these bytes before the session layer (CI check in the plan).
@@ -252,7 +252,17 @@ def main():
     ap.add_argument("--current-format", action="store_true",
                     help="keep only vaults whose latest rich log has the sections A1/A2 extract")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--a0r", action="store_true", help="measure the synthetic default English /resume")
     args = ap.parse_args()
+    if args.a0r:
+        if args.vaults or args.all or args.current_format or args.self_test:
+            ap.error("--a0r runs independently on its bundled fixture")
+        from resume_en import fixture_payload
+
+        payload = fixture_payload()
+        print(json.dumps({"A0r": {"chars": len(payload), "bytes": len(payload.encode("utf-8")),
+                                  "lines": len(payload.splitlines())}}, indent=2))
+        return
     if args.self_test:
         return _self_test()
     vaults = list(args.vaults)
